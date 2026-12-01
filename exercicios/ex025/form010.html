@@ -7,10 +7,10 @@
 </head>
 <body>
     <h1>Exemplo de Formulário</h1>
-    <form action="cadastro.php" method="get">
+    <form action="cadastro.php" method="get" autocomplete="on">
         <p>
             <label for="iano">Em que ano você nasceu? </label>
-            <input type="number" name="ano" id="iano" min="1900" max="2026" oninput="calcIdade">
+            <input type="number" name="ano" id="iano" min="1900" max="2026" oninput="calcIdade()">
         </p>
 
         <p>
@@ -29,5 +29,6 @@
             iidade.innerHTML = Number(atual) - Number(iano.value)
         }
     </script>
+
 </body>
 </html>

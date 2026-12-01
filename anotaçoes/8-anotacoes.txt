@@ -21,6 +21,34 @@ box-sizing: border-box
 
 Formulários
 <form>
-input- text, submit
+input- text, submit, password, reset, number, month, date, time, email, tel, checkbox, radio, color, range, file
 <form autocomplete="off"> - desligar o auto preenchimento
 <label for="inome" <- id - identificar a palavras
+method=post - impedi que os dados apareçam na url
+required - obrigatório preencher o campo
+minlenght=" " - mínimo de caracteres
+maxlenght=" " - maxímo de caracteres
+sizer="" - tamanho da caixa 
+placeholder=" " - sugestão 
+Step=" " - de quanto em quanto será preenchido?
+min=" " - número mínimo 
+max=" " - número máximo
+value=" " - valor inicial 
+pattern="^\(\d{2}\)\d{4,5}-\d{4,5}$" - um padrão de dígitos 
+fieldset - agrupar todos os dados
+legend - colocar uma legenda no grupo
+
+option - caixa com listas
+optgroup
+datalist
+textarea - área de texto
+output -  calcular e mostrar coisas na tela
+
+pesquisar mais sobre RegEx
+
+
+
+
+
+
+

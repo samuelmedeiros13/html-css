@@ -1,3 +1,88 @@
 @charset "UTF-8";
 
 /* Todas as demais mídias */
+
+/* Typical Device Breakponits
+------------------------------
+Pequenas tela: até 600px
+Celular: de 600px até 768px
+Tablet: 768px até 992px
+Desktop: 992px até 1200px
+Grandes telas: acima de 1200px
+
+Telas pequenas e celulares grandes: 640px
+Tablets: 768px
+Tablets grandes e notebooks: 1024px
+Desktops: 1280px
+Monitores grandes: 1536px
+*/
+
+@media print {
+    /* Impressão */
+    * {
+        font-family: 'Courier New', Courier, monospace;
+    }
+    
+    main {
+        border: 2px solid black;
+    }
+
+    main h1 {
+        text-shadow: none;
+        color: black;
+    }
+
+    main::after {
+        content: 'Essa impressão foi feita através do site www.cursoemvideo.com';
+        text-decoration: overline;
+    }
+
+    #phone { display: none;}
+    #tablet { display: none;}
+    #print { display: block;}
+    #pc { display: none;}
+    #tv { display: none;}
+
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    /* Tablet */
+    body {
+        background-image: url(../imagens/back-tablet.jpg);
+    }
+
+    #phone { display: none;}
+    #tablet { display: block;}
+    #print { display: none;}
+    #pc { display: none;}
+    #tv { display: none;}
+    
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1280px) {
+    /* Desktop */
+    body {
+        background-image: url(../imagens/back-pc.jpg);
+    }
+
+    #phone { display: none;}
+    #tablet { display: none;}
+    #print { display: none;}
+    #pc { display: block;}
+    #tv { display: none;}
+    
+}
+
+@media screen and (min-width: 1280px) and (max-width: 1536px) {
+    /* Grandes telas */
+    body {
+        background-image: url(../imagens/back-tv.jpg);
+    }
+
+    #phone { display: none;}
+    #tablet { display: none;}
+    #print { display: none;}
+    #pc { display: none;}
+    #tv { display: block;}
+    
+}

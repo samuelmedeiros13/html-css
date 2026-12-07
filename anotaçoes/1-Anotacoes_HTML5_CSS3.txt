@@ -366,6 +366,46 @@ OBSERVAÇÃO:
 O exemplo acima deixa uma margem interna de 5% ao redor do iframe. Se quiser que o vídeo ocupe todo o contêiner, utilize top: 0; left: 0; width: 100%; height: 100%.
 O endereço usado em src deve ser o endereço de incorporação do YouTube, normalmente no formato https://www.youtube.com/embed/ID_DO_VIDEO.
 
+
+IFRAMES — ATRIBUTOS E SEGURANÇA:
+
+O <iframe> cria um contexto de navegação incorporado dentro da página atual. Ele é usado, por exemplo, para incorporar vídeos, mapas ou páginas externas. Nem todo site permite ser exibido dentro de um iframe.
+
+Atributos e configurações:
+- width e height = largura e altura; o tamanho padrão do iframe é normalmente 300 × 150 CSS pixels.
+- name = nome do contexto de navegação, útil como destino de links e formulários.
+- title = descrição acessível do conteúdo incorporado; recomenda-se informar esse atributo.
+- loading="lazy" = adia o carregamento até o iframe se aproximar da área visível.
+- scrolling = atributo obsoleto em HTML moderno; prefira controlar a rolagem pelo conteúdo e pelo CSS.
+- src = endereço da página incorporada.
+- srcdoc = permite fornecer um documento HTML diretamente no atributo, em vez de carregar uma URL em src.
+- referrerpolicy = controla quais informações de referência são enviadas ao carregar o recurso.
+
+SANDBOX:
+
+O atributo sandbox aplica restrições ao conteúdo incorporado:
+
+<iframe
+    src="pagina.html"
+    title="Conteúdo incorporado"
+    sandbox>
+</iframe>
+
+- sandbox sem permissões adicionais aplica restrições mais fortes.
+- Valores como allow-forms, allow-scripts e allow-same-origin liberam capacidades específicas.
+- Conceda somente as permissões necessárias. Combinar allow-scripts e allow-same-origin para conteúdo da mesma origem pode reduzir significativamente a proteção.
+- referrerpolicy="no-referrer" impede o envio do cabeçalho Referer.
+
+Exemplo com permissões selecionadas:
+
+<iframe
+    src="pagina.html"
+    title="Exemplo incorporado"
+    sandbox="allow-forms allow-scripts">
+</iframe>
+
+Não confunda sandbox com uma garantia absoluta de segurança: avalie a origem e as permissões do conteúdo incorporado.
+
 --------------------------------------------------
 10. ESTRUTURA SEMÂNTICA DO HTML5
 --------------------------------------------------
@@ -1204,21 +1244,44 @@ Exemplos:
 
 Responsividade = Capacidade de adaptar o site a diferentes tamanhos de tela.
 
-Media Queries:
+ABORDAGEM MOBILE FIRST:
 
-Exemplo:
+Mobile first significa desenvolver primeiro para telas pequenas e, depois, ampliar/adaptar o layout para telas maiores utilizando min-width.
+
+BREAKPOINTS DE REFERÊNCIA — 2026:
+
+- Até 639px: celulares e telas pequenas (estilos-base).
+- A partir de 640px: celulares grandes e telas pequenas.
+- A partir de 768px: tablets.
+- A partir de 1024px: tablets grandes e notebooks.
+- A partir de 1280px: desktops.
+- A partir de 1536px: monitores grandes.
+
+Esses valores são referências comuns, não regras obrigatórias. Escolha os pontos de quebra conforme o conteúdo e o layout do projeto.
+
+MEDIA QUERIES:
+
+Exemplo mobile first:
 
 body {
-    font-size: 18px;
+    font-size: 16px;
 }
 
-@media screen and (max-width: 600px) {
+/* Telas a partir de 768px */
+@media screen and (min-width: 768px) {
     body {
-        font-size: 14px;
+        font-size: 18px;
     }
 }
 
-Nesse exemplo, quando a tela tiver até 600px de largura, o tamanho da fonte será reduzido.
+/* Impressão */
+@media print {
+    nav {
+        display: none;
+    }
+}
+
+A media query permite aplicar estilos conforme características do dispositivo ou da janela, como largura, orientação e meio de saída.
 
 META VIEWPORT:
 
@@ -1399,4 +1462,347 @@ box-sizing = Modelo de dimensionamento.
 linear-gradient = Gradiente.
 background-attachment = Comportamento do fundo.
 
-FIM DAS ANOTAÇÕES.
+==================================================
+PARTE 4 — FORMULÁRIOS, RESPONSIVIDADE E INTERAÇÃO
+==================================================
+
+--------------------------------------------------
+1. FORMULÁRIOS HTML
+--------------------------------------------------
+
+A tag <form> agrupa campos que permitem ao usuário enviar informações.
+
+ESTRUTURA BÁSICA:
+
+<form action="/enviar" method="post">
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <button type="submit">Enviar</button>
+</form>
+
+ATRIBUTOS IMPORTANTES DE <form>:
+
+- action = endereço para o qual os dados serão enviados.
+- method="get" = envia os dados na URL; adequado para pesquisas e consultas.
+- method="post" = envia os dados no corpo da requisição; os valores não aparecem diretamente na URL.
+- autocomplete="off" = solicita que o navegador não ofereça preenchimento automático para o formulário.
+- enctype = define como os dados serão codificados; para envio de arquivos, normalmente use multipart/form-data.
+
+IMPORTANTE:
+O método POST não criptografa os dados. Para proteger informações durante o envio, utilize HTTPS. A validação no HTML também não substitui a validação no servidor.
+
+LABEL:
+
+<label for="email">E-mail:</label>
+<input type="email" id="email" name="email">
+
+O valor de for deve corresponder ao id do campo. Isso associa o texto ao controle e facilita o uso do formulário.
+
+TIPOS COMUNS DE INPUT:
+
+- text = texto simples.
+- password = senha.
+- email = endereço de e-mail.
+- number = número.
+- date = data.
+- month = mês e ano.
+- time = horário.
+- tel = telefone.
+- checkbox = caixa de seleção; permite marcar opções independentes.
+- radio = opção exclusiva dentro de um grupo com o mesmo name.
+- color = seletor de cor.
+- range = controle deslizante.
+- file = seleção de arquivo.
+- submit = botão para enviar o formulário.
+- reset = botão para restaurar os campos aos valores iniciais.
+
+ATRIBUTOS COMUNS DE INPUT:
+
+- required = torna o preenchimento obrigatório.
+- minlength = quantidade mínima de caracteres.
+- maxlength = quantidade máxima de caracteres.
+- size = largura aproximada do campo em caracteres; não define limite de caracteres.
+- placeholder = texto de orientação exibido quando o campo está vazio.
+- step = intervalo permitido entre valores numéricos ou de data/hora.
+- min = valor mínimo.
+- max = valor máximo.
+- value = valor inicial do campo.
+- pattern = expressão regular que define um padrão de preenchimento.
+- autocomplete = orienta o navegador sobre o preenchimento automático.
+- name = nome usado para identificar o dado enviado.
+
+Exemplo:
+
+<input
+    type="number"
+    name="idade"
+    min="1"
+    max="120"
+    step="1"
+    required>
+
+EXEMPLO DE PATTERN PARA TELEFONE:
+
+<input
+    type="tel"
+    name="telefone"
+    pattern="\(\d{2}\)\s?\d{4,5}-\d{4}"
+    placeholder="(00) 00000-0000">
+
+O pattern acima é apenas um exemplo de formato. Ajuste-o ao padrão de telefone que o projeto precisa aceitar.
+
+AGRUPAMENTO DE CAMPOS:
+
+<fieldset> agrupa controles relacionados.
+<legend> fornece um título ou legenda para esse grupo.
+
+Exemplo:
+
+<fieldset>
+    <legend>Dados pessoais</legend>
+
+    <label for="nome2">Nome:</label>
+    <input type="text" id="nome2" name="nome">
+</fieldset>
+
+OUTROS ELEMENTOS DE FORMULÁRIO:
+
+- <select> = cria uma lista de opções.
+- <option> = representa uma opção da lista.
+- <optgroup> = agrupa opções relacionadas.
+- <datalist> = fornece sugestões para um campo de entrada.
+- <textarea> = cria uma área de texto com várias linhas.
+- <output> = representa o resultado de um cálculo ou ação.
+
+Exemplo de lista:
+
+<label for="estado">Estado:</label>
+<select id="estado" name="estado">
+    <option value="ba">Bahia</option>
+    <option value="sp">São Paulo</option>
+</select>
+
+Exemplo de grupos de opções:
+
+<select name="veiculo">
+    <optgroup label="Carros">
+        <option value="sedan">Sedã</option>
+    </optgroup>
+    <optgroup label="Motos">
+        <option value="street">Street</option>
+    </optgroup>
+</select>
+
+Exemplo de datalist:
+
+<label for="navegador">Navegador:</label>
+<input list="navegadores" id="navegador" name="navegador">
+
+<datalist id="navegadores">
+    <option value="Chrome">
+    <option value="Firefox">
+    <option value="Edge">
+</datalist>
+
+PESQUISAR MAIS:
+- Expressões regulares (RegEx).
+- Validação de formulários com HTML e JavaScript.
+
+--------------------------------------------------
+2. MEDIA QUERIES E MOBILE FIRST
+--------------------------------------------------
+
+<link rel="stylesheet" href="style.css" media="screen">
+<link rel="stylesheet" href="impressao.css" media="print">
+
+O atributo media permite indicar em quais meios ou condições uma folha de estilos deve ser aplicada.
+
+Meios comuns:
+- screen = telas.
+- print = impressão.
+- all = todos os meios.
+
+ORIENTAÇÃO DA TELA:
+
+@media screen and (orientation: portrait) {
+    /* Estilos para orientação vertical */
+}
+
+@media screen and (orientation: landscape) {
+    /* Estilos para orientação horizontal */
+}
+
+OUTROS EXEMPLOS:
+
+@media screen and (max-width: 600px) {
+    /* Até 600px */
+}
+
+@media screen and (min-width: 768px) {
+    /* A partir de 768px */
+}
+
+MOBILE FIRST:
+- Comece pelos estilos para telas pequenas.
+- Adicione media queries com min-width para telas maiores.
+- Evite escolher breakpoints apenas por modelos específicos de aparelhos.
+- Teste o layout em larguras intermediárias e diferentes orientações.
+
+Consulte a seção 17 da Parte 2 para a tabela de breakpoints de referência de 2026.
+
+--------------------------------------------------
+3. PROPRIEDADES CSS COMPLEMENTARES
+--------------------------------------------------
+
+BOX-SIZING:
+
+* {
+    box-sizing: border-box;
+}
+
+Com border-box, a largura e a altura definidas incluem conteúdo, padding e borda. Isso facilita o controle das dimensões dos elementos.
+
+OVERFLOW:
+
+- overflow: visible = conteúdo pode ultrapassar a caixa.
+- overflow: hidden = conteúdo excedente fica cortado.
+- overflow: auto = barras de rolagem aparecem quando necessárias.
+- overflow: scroll = cria áreas de rolagem.
+
+Exemplo:
+
+.container {
+    overflow: hidden;
+}
+
+LARGURA COM CALC():
+
+width: calc(100% - 45px);
+
+calc() permite realizar cálculos com valores CSS. Os operadores + e - devem ter espaços ao redor.
+
+CURSOR:
+
+cursor: pointer;
+
+Indica visualmente que o elemento pode ser acionado, como um botão ou link.
+
+TRANSIÇÕES:
+
+transition: all 0.3s ease;
+
+transition-timing-function define como a velocidade da transição varia ao longo do tempo.
+
+Valores comuns:
+- ease = começa devagar, acelera e termina devagar.
+- linear = velocidade constante.
+- ease-in = começa devagar.
+- ease-out = termina devagar.
+- ease-in-out = começa e termina devagar.
+
+Exemplo:
+
+.botao {
+    transition: background-color 0.3s ease;
+}
+
+.botao:hover {
+    background-color: blue;
+}
+
+FOCO DENTRO DE UM ELEMENTO:
+
+:focus-within aplica estilos a um elemento quando ele próprio ou algum elemento descendente recebe foco.
+
+Exemplo:
+
+.formulario:focus-within {
+    outline: 2px solid blue;
+}
+
+BARRA DE ROLAGEM:
+
+::-webkit-scrollbar é um pseudo-elemento usado por navegadores baseados em WebKit/Blink para estilizar a barra de rolagem.
+
+Exemplo:
+
+/* Oculta visualmente a barra em navegadores compatíveis */
+::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+ATENÇÃO:
+Ocultar a barra pode prejudicar a descoberta da rolagem e a acessibilidade. Prefira manter uma indicação visual de que o conteúdo pode ser rolado. A personalização da barra varia entre navegadores.
+
+--------------------------------------------------
+4. MENU RESPONSIVO COM JAVASCRIPT
+--------------------------------------------------
+
+É possível utilizar JavaScript para abrir e fechar um menu em telas pequenas.
+
+HTML:
+
+<button
+    type="button"
+    aria-expanded="false"
+    aria-controls="itens"
+    onclick="clickMenu()">
+    Menu
+</button>
+
+<nav id="itens">
+    <a href="#">Início</a>
+    <a href="#">Sobre</a>
+</nav>
+
+JAVASCRIPT:
+
+const itens = document.getElementById('itens');
+
+function mudouTamanho() {
+    if (window.innerWidth >= 768) {
+        itens.style.display = 'block';
+    } else {
+        itens.style.display = 'none';
+    }
+}
+
+function clickMenu() {
+    const estaAberto = itens.style.display === 'block';
+    itens.style.display = estaAberto ? 'none' : 'block';
+}
+
+window.addEventListener('resize', mudouTamanho);
+mudouTamanho();
+
+OBSERVAÇÕES:
+- id="itens" identifica o menu no HTML.
+- getElementById() recupera o elemento pelo ID.
+- window.innerWidth informa a largura interna da janela.
+- addEventListener('resize', ...) executa a função quando a janela muda de tamanho.
+- onclick chama a função quando o botão é acionado.
+- O atributo aria-controls relaciona o botão ao menu.
+- aria-expanded deve ser atualizado no JavaScript para refletir se o menu está aberto ou fechado.
+
+Uma alternativa mais simples e frequentemente preferível é controlar a exibição do menu com CSS e uma classe, usando JavaScript apenas para alternar essa classe.
+
+--------------------------------------------------
+5. EVENTOS HTML E JAVASCRIPT
+--------------------------------------------------
+
+onresize = evento acionado quando a janela muda de tamanho.
+onclick = evento acionado quando o usuário clica em um elemento.
+
+Exemplos:
+
+<button onclick="clickMenu()">Abrir menu</button>
+
+window.addEventListener('resize', mudouTamanho);
+
+É recomendado utilizar addEventListener() em projetos maiores, pois separa o comportamento do HTML e permite registrar eventos pelo JavaScript.
+
+==================================================
+FIM DAS ANOTAÇÕES COMPLEMENTARES
+==================================================

@@ -80,9 +80,20 @@ align-self: auto
 	    flex-end
 	    center
 	    stretch
+ 
 
+flex-basis: auto - padrão
 
+flex-grow: 0 - padrão. não pode crescer. 1, pode
+flex-shrink: 1 - padrão. pode encolher? sim. 0, não pode
+flex-basis: 150px
 
+flex: 0 1 150px
+
+flex: 0 1 auto - padrão
+flex: initial - padrão
+      none
+      auto
 
 
 

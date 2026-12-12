@@ -96,6 +96,59 @@ flex: initial - padrão
       auto
 
 
+grid layout
+
+grid container - pai
+grid item - filho
+grid track- quando os itens vão do início ao fim, de maneira vertical e horizontal 
+	row track - trilha de linha 
+	column track - trilha de coluna
+grid gap - espaço entre os itens
+
+display: grid
+grid-template-column: auto auto auto
+grid-template-rows: 100px 100px 100px
+gap: 20px
+
+align-items: stretch, start, center, end - vertical
+
+justify-items: stretch, start, center, end - horizontal
+
+align-content: stretch, start, center, end, space-between, space-evenly, space-around - vertical
+
+justify-content: stretch, start, center, end, space-between, space-evenly, space-around - horizontal
+
+grid-auto-row: 100px - todas as linhas adicionais terão...
+
+grid-auto-column: 100px - todas as colunas adicionais terão...
+
+
+place-items: stretch center - align-items + justify-items
+
+place-content: start end - align-content + justify-content
+
+grid-template: 100px 100px 100px / auto auto auto - grid-template-column + grid-template-rows
+
+repeat (3, auto) - auto auto auto
+
+grid-template-columns: 1fr 2fr 1fr
+
+
+itens - filhos 
+
+grid-row-start: 2
+grid-row-end: 4
+
+grid-row: 2 / 4
+
+grid-column-start: 1
+grid-column-end: 3
+
+grid-column: 1 / 3
+
+grid-area: 2 / 1 / 4 / 3
+
+
 
 
 
